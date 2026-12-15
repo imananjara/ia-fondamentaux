@@ -1,0 +1,7 @@
+.step-list li {
+	margin-bottom: 20px;
+}
+
+.step-list li:last-child {
+	margin-bottom: 0;
+}
