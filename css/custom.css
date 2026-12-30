@@ -5,3 +5,20 @@
 .step-list li:last-child {
 	margin-bottom: 0;
 }
+
+.concept-def {
+	font-size: 0.82em;
+	line-height: 1.35;
+}
+
+.concept-schema {
+	width: 100%;
+	margin-top: 0.4em;
+}
+
+.concept-schema svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: 280px;
+}

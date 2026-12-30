@@ -7,7 +7,7 @@
 			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
 		/>
 
-		<title>L'IA et nous</title>
+		<title>IA : fondamentaux</title>
 
 		<link rel="stylesheet" href="dist/reset.css" />
 		<link rel="stylesheet" href="dist/reveal.css" />
@@ -20,7 +20,7 @@
 		<div class="reveal">
 			<div class="slides">
 				<section>
-					<h2>L'IA et nous</h2>
+					<h2>IA : fondamentaux</h2>
 					<p>Comprendre, utiliser, garder du recul</p>
 					<p>
 						<small
@@ -128,7 +128,7 @@
 				<section>
 					<h3>La suite</h3>
 					<ol class="step-list">
-						<li>Sept mots pour lire ce qui se passe à l'écran</li>
+						<li>Quatre mots pour lire ce qui se passe à l'écran</li>
 						<li class="fragment fade-up">Chercher, cadrer, comparer</li>
 						<li class="fragment fade-up">Produire un mail, une note, un PDF, des slides</li>
 						<li class="fragment fade-up">Savoir où ça dérape</li>
@@ -138,6 +138,144 @@
 				<section>
 					<section>
 						<h2>Les concepts de base</h2>
+						<aside class="notes">
+							Quatre mots pour lire un échange avec un assistant : prompt, modèle, token, fenêtre de contexte.
+						</aside>
+					</section>
+					<section>
+						<h3>Prompt</h3>
+						<p class="concept-def">
+							Le texte que vous envoyez à l'assistant pour lui demander un résultat
+						</p>
+						<aside class="notes">
+							Le prompt est la consigne. Il peut être une question, une demande, ou un texte à traiter. L'assistant répond à partir de ce prompt et de ce qui est déjà dans la conversation.
+						</aside>
+					</section>
+					<section>
+						<h3>Prompt</h3>
+						<p class="concept-def">Un prompt précis indique :</p>
+						<ul class="step-list">
+							<li>Le résultat attendu</li>
+							<li class="fragment fade-up">Le public</li>
+							<li class="fragment fade-up">Le format</li>
+							<li class="fragment fade-up">Les contraintes</li>
+						</ul>
+						<div class="concept-schema">
+							<svg viewBox="0 0 860 120" role="img" aria-label="Le prompt part de vous vers l'assistant, la réponse revient vers vous">
+								<rect x="20" y="28" width="150" height="64" rx="8" fill="#6bbace"/>
+								<text x="95" y="68" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Vous</text>
+								<line x1="180" y1="60" x2="300" y2="60" stroke="#333333" stroke-width="3"/>
+								<polygon points="300,60 284,52 284,68" fill="#333333"/>
+								<text x="240" y="44" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="18" fill="#333333">prompt</text>
+								<rect x="310" y="28" width="180" height="64" rx="8" fill="#ff5656"/>
+								<text x="400" y="68" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Assistant</text>
+								<line x1="500" y1="60" x2="620" y2="60" stroke="#333333" stroke-width="3"/>
+								<polygon points="620,60 604,52 604,68" fill="#333333"/>
+								<text x="560" y="44" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="18" fill="#333333">réponse</text>
+								<rect x="630" y="28" width="150" height="64" rx="8" fill="#6bbace"/>
+								<text x="705" y="68" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Vous</text>
+							</svg>
+						</div>
+						<aside class="notes">
+							« Rédige une note » est un prompt. « Rédige une note d'une page pour mon manager, avec trois décisions et aucun chiffre inventé » est un prompt plus précis. Plus le prompt est clair, plus la réponse est utilisable. On peut ensuite corriger la réponse dans la même conversation.
+						</aside>
+					</section>
+					<section>
+						<h3>Modèle</h3>
+						<p class="concept-def">
+							Le programme entraîné qui produit la réponse
+						</p>
+						<aside class="notes">
+							ChatGPT, Claude, Gemini ou Copilot s'appuient sur un modèle. C'est lui qui lit le prompt et génère le texte. L'interface change. Le rôle du modèle reste le même : produire une réponse.
+						</aside>
+					</section>
+					<section>
+						<h3>Modèle</h3>
+						<p class="concept-def">Il prédit la suite la plus probable. Il ne vérifie pas tout seul si c'est vrai.</p>
+						<div class="concept-schema">
+							<svg viewBox="0 0 860 190" role="img" aria-label="Le prompt entre dans le modèle, qui produit la réponse">
+								<rect x="20" y="40" width="200" height="70" rx="8" fill="#6bbace"/>
+								<text x="120" y="82" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Prompt</text>
+								<line x1="230" y1="75" x2="320" y2="75" stroke="#333333" stroke-width="3"/>
+								<polygon points="320,75 304,67 304,83" fill="#333333"/>
+								<rect x="330" y="40" width="200" height="70" rx="8" fill="#ff5656"/>
+								<text x="430" y="82" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Modèle</text>
+								<line x1="540" y1="75" x2="630" y2="75" stroke="#333333" stroke-width="3"/>
+								<polygon points="630,75 614,67 614,83" fill="#333333"/>
+								<rect x="640" y="40" width="200" height="70" rx="8" fill="#85BD57"/>
+								<text x="740" y="82" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Réponse</text>
+								<g class="fragment fade-up">
+									<text x="430" y="150" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="20" fill="#333333">Suite de mots la plus probable</text>
+								</g>
+							</svg>
+						</div>
+						<aside class="notes">
+							Le modèle a été entraîné sur de grandes quantités de textes. Face à un prompt, il calcule la suite de mots la plus plausible. Une réponse fluide peut donc être exacte ou fausse. Les noms, les dates et les chiffres se vérifient avant d'être utilisés.
+						</aside>
+					</section>
+					<section>
+						<h3>Token</h3>
+						<p class="concept-def">
+							L'unité dans laquelle le modèle découpe et compte le texte
+						</p>
+						<aside class="notes">
+							Un token est un morceau de texte. Ce peut être un mot court, une partie de mot, ou un signe de ponctuation. Le modèle ne lit pas le texte comme une suite de pages. Il le lit comme une suite de tokens.
+						</aside>
+					</section>
+					<section>
+						<h3>Token</h3>
+						<p class="concept-def">Le décompte inclut le prompt, les documents fournis et la réponse.</p>
+						<div class="concept-schema">
+							<svg viewBox="0 0 860 200" role="img" aria-label="La phrase Rédige une note est découpée en trois tokens">
+								<text x="430" y="36" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" fill="#333333">« Rédige une note »</text>
+								<rect x="145" y="60" width="170" height="64" rx="8" fill="#6bbace"/>
+								<text x="230" y="100" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Rédige</text>
+								<rect x="345" y="60" width="170" height="64" rx="8" fill="#ff5656"/>
+								<text x="430" y="100" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">une</text>
+								<rect x="545" y="60" width="170" height="64" rx="8" fill="#85BD57"/>
+								<text x="630" y="100" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">note</text>
+								<text x="430" y="170" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#333333">3 tokens</text>
+							</svg>
+						</div>
+						<aside class="notes">
+							Plus le texte est long, plus il y a de tokens. Cela influence la longueur maximale d'un échange, et souvent le coût. Un mot long peut être découpé en plusieurs tokens. Si une réponse s'arrête trop tôt, on peut demander la suite, ou envoyer un texte plus court.
+						</aside>
+					</section>
+					<section>
+						<h3>Fenêtre de contexte</h3>
+						<p class="concept-def">
+							La quantité maximale de texte que le modèle peut prendre en compte en même temps
+						</p>
+						<aside class="notes">
+							Cette fenêtre contient le prompt, les messages précédents, les fichiers fournis et la réponse en cours. Tout ce qui entre dans cette fenêtre peut influencer la réponse. Tout ce qui en sort n'est plus pris en compte.
+						</aside>
+					</section>
+					<section>
+						<h3>Fenêtre de contexte</h3>
+						<p class="concept-def">Si la fenêtre est pleine, le début de la conversation n'est plus pris en compte.</p>
+						<div class="concept-schema">
+							<svg viewBox="0 0 860 200" role="img" aria-label="La fenêtre de contexte contient les messages, le prompt et la réponse. Le premier message en sort quand la fenêtre est pleine">
+								<rect x="150" y="36" width="690" height="120" rx="10" fill="none" stroke="#333333" stroke-width="3"/>
+								<text x="495" y="28" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="16" fill="#333333">Fenêtre de contexte</text>
+								<g class="fragment fade-out" data-fragment-index="0">
+									<rect x="168" y="60" width="150" height="70" rx="8" fill="#6bbace"/>
+									<text x="243" y="102" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Message 1</text>
+								</g>
+								<g class="fragment fade-up" data-fragment-index="0">
+									<rect x="16" y="60" width="120" height="70" rx="8" fill="#b2b2b2"/>
+									<text x="76" y="102" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Message 1</text>
+								</g>
+								<rect x="332" y="60" width="150" height="70" rx="8" fill="#6bbace"/>
+								<text x="407" y="102" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Message 2</text>
+								<rect x="496" y="60" width="150" height="70" rx="8" fill="#ff5656"/>
+								<text x="571" y="102" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Prompt</text>
+								<rect x="660" y="60" width="160" height="70" rx="8" fill="#85BD57"/>
+								<text x="740" y="102" text-anchor="middle" font-family="Source Sans Pro, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Réponse</text>
+							</svg>
+						</div>
+						<aside class="notes">
+							Une conversation très longue, ou trop de documents, dépasse la fenêtre. Le modèle peut alors oublier une consigne donnée au début. Dans ce cas, on rappelle l'objectif, on renvoie l'extrait utile, ou on commence une nouvelle conversation.
+						</aside>
 					</section>
 				</section>
 				<section>
